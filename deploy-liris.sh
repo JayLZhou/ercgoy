@@ -16,6 +16,11 @@ KEY="${LIRIS_KEY:-$HOME/.ssh/id_rsa_dsf}"
 DEST="$LOGIN@connect.liris.cnrs.fr:/home-projets/erc-go-y/public_html/"
 SITE="https://erc-go-y.projet.liris.cnrs.fr"
 PAGES="index.html people.html publications.html events.html"
+# Search-engine files (plus a Google Search Console verification file, if one is added).
+shopt -s nullglob
+VERIFY=(google*.html)
+shopt -u nullglob
+EXTRA="robots.txt sitemap.xml ${VERIFY[*]:-}"
 
 # Only the published site goes up (no .git, README, deploy notes...).
 # Files are made world-readable so the web server can always serve them.
@@ -23,7 +28,7 @@ PAGES="index.html people.html publications.html events.html"
 # -c compares file contents, so only files that really changed are sent.
 rsync -rlptzcv -e "ssh -i '$KEY' -o IdentitiesOnly=yes" \
   --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --exclude='.DS_Store' \
-  "$@" $PAGES assets "$DEST"
+  "$@" $PAGES $EXTRA assets "$DEST"
 
 for arg in "$@"; do
   case "$arg" in -n|--dry-run) echo "Dry run: nothing was uploaded."; exit 0 ;; esac

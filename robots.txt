@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erc-go-y.projet.liris.cnrs.fr/sitemap.xml

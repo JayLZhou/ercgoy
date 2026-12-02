@@ -6,7 +6,9 @@ CNRS LIRIS / Université Claude Bernard Lyon 1.
 
 A fast, dependency-free **static site** — just HTML, CSS and vanilla JS. No build step, no framework.
 
-🌐 **Live:** https://erc-go-y.projet.liris.cnrs.fr/ (official, LIRIS) · **Preview:** https://jaylzhou.github.io/ercgoy/ · **Repo:** https://github.com/JayLZhou/ercgoy
+🌐 **Official site:** https://erc-go-y.projet.liris.cnrs.fr/ · **Repo:** https://github.com/JayLZhou/ercgoy
+
+(The old GitHub Pages copy at https://jaylzhou.github.io/ercgoy/ now forwards visitors to the official site.)
 
 ## Pages
 
@@ -48,16 +50,6 @@ Then open the printed URL (e.g. http://localhost:8080). You can also just open `
 
 ## Deploy
 
-This repo is published with **GitHub Pages** (Settings → Pages → *Deploy from a branch* → `main` / root).
-A `.nojekyll` file is included so the `assets/` folder is served verbatim. Every push to `main`
-re-deploys automatically; the live site is at https://jaylzhou.github.io/ercgoy/.
-
-To update the site:
-
-```bash
-git add -A && git commit -m "Update site" && git push
-```
-
 ### LIRIS (official project domain)
 
 The official site is the LIRIS project account `erc-go-y`, served at
@@ -70,14 +62,29 @@ The official site is the LIRIS project account `erc-go-y`, served at
 ```
 
 The script logs in as `yzhou1` with the key `~/.ssh/id_rsa_dsf` (override with `LIRIS_LOGIN` /
-`LIRIS_KEY`) and uploads only the four pages and `assets/`. Always commit and push to GitHub as well,
-so the repo stays the source of truth. After changing `style.css` or `main.js`, bump the `?v=` date
-on their links in all four pages so browsers fetch the new files.
+`LIRIS_KEY`) and uploads only the four pages, `robots.txt`, `sitemap.xml`, any `google*.html`
+Search Console verification file, and `assets/`. Always commit and push to GitHub as well, so the
+repo stays the source of truth. After changing `style.css` or `main.js`, bump the `?v=` date on their
+links in all four pages so browsers fetch the new files.
 
 [DEPLOY-LIRIS.md](DEPLOY-LIRIS.md) describes an alternative GitLab CI route (not set up).
 
-All internal links are relative, so the same files run from a sub-path or a domain root, and the
-GitHub Pages preview and the LIRIS site can be served from one repo.
+### GitHub Pages mirror
+
+GitHub Pages still builds `main` at https://jaylzhou.github.io/ercgoy/, but every page carries a
+`rel="canonical"` link to its LIRIS URL and a one-line script that forwards visitors from
+`jaylzhou.github.io` to the same page on LIRIS, so search engines treat LIRIS as the real site. To
+remove the mirror entirely: repo **Settings → Pages → Unpublish site**.
+
+### Search engines
+
+- `robots.txt` and `sitemap.xml` list the four pages; update the `<lastmod>` dates when pages change.
+- To get indexed quickly, add the URL-prefix property `https://erc-go-y.projet.liris.cnrs.fr/` in
+  [Google Search Console](https://search.google.com/search-console), verify it with an HTML file
+  (drop the `google….html` file in the repo root and deploy) or an HTML meta tag, then submit
+  `sitemap.xml` and use *URL inspection → Request indexing* on the home page.
+- Links from established pages (PI homepage, LIRIS BD team page, the CORDIS project record) help
+  Google find and rank the site.
 
 ## Customising
 
